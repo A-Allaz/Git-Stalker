@@ -4,6 +4,10 @@ _git-stalker() {
            ${words[CURRENT-1]} == [rFf] ]]; then
         _files
         return $?
+    elif (( CURRENT >= 3 )) &&
+        [[ ${words[CURRENT-2]} == --drop ]]; then
+        _files
+        return $?
     fi
 
     _arguments -s -S \
@@ -11,7 +15,8 @@ _git-stalker() {
         '(-h --help)--help[Show help]' \
         '--clean-logs[Remove log files]' \
         '--verbose[Set log verbosity]:verbosity:(0 1 2)' \
-        '--get-target[Select target mode]:target mode:(r F f)'\
+        '--get-target[Select target mode]:target mode:(r F f):target path:_files' \
+        '--drop[Drop a mapping]:path:_files' \
         '--show-logs[Print latest logs]'
 }
 

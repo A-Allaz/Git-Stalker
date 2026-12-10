@@ -14,8 +14,11 @@ _git_stalker_completion()
     elif [[ "$previous" == "r" ]] || [[ "$previous" == "F" ]] || [[ "$previous" == "f" ]]; then
         compopt -o filenames
         mapfile -t COMPREPLY < <(compgen -f -- "$current")
+    elif [[ "$previous" == "--drop" ]]; then
+        compopt -o filenames
+        mapfile -t COMPREPLY < <(compgen -f -- "$current")
     else
-        COMPREPLY=($(compgen -W '--help -h --verbose --clean-logs --get-target --show-logs' -- "$current"))
+        COMPREPLY=($(compgen -W '--help -h --verbose --clean-logs --get-target --show-logs --drop --drop-all' -- "$current"))
     fi
 }
 

@@ -51,7 +51,8 @@ OBJECT_NAMES := \
 	repository_selector.o \
 	mapping_selector.o \
 	finder.o \
-	logger.o
+	logger.o \
+	checker.o
 
 OBJ := $(addprefix $(BUILD_DIR)/,$(OBJECT_NAMES))
 DEP := $(OBJ:.o=.d)
@@ -77,10 +78,14 @@ install-completions:
 	if [ -z "$$shell" ]; then shell="$${SHELL##*/}"; fi; \
 	case "$$shell" in \
 		bash) install -d "$(DATADIR)/bash-completion/completions"; \
-		      install -m 644 completions/bash/git_stalker "$(DATADIR)/bash-completion/completions/git-stalker" ;; \
+		      install -m 644 completions/bash/git_stalker "$(DATADIR)/bash-completion/completions/git-stalker"; \
+		      echo 'To reload completions in your current Bash shell, run:'; \
+		      echo '  source "$(DATADIR)/bash-completion/completions/git-stalker"' ;; \
 		zsh)  install -d "$(DATADIR)/zsh/site-functions"; \
 		      install -m 644 completions/zsh/_git-stalker "$(DATADIR)/zsh/site-functions/_git-stalker"; \
-		      echo 'For Zsh completion, add $(DATADIR)/zsh/site-functions to fpath before compinit.' ;; \
+		      echo 'For Zsh completion, add $(DATADIR)/zsh/site-functions to fpath before compinit.'; \
+		      echo 'To reload completions in your current Zsh shell (after compinit), run:'; \
+		      echo '  source "$(DATADIR)/zsh/site-functions/_git-stalker"' ;; \
 		*)    echo "No completion installed for shell '$$shell'. Use COMPLETION_SHELL=bash or zsh to choose one." ;; \
 	esac
 
