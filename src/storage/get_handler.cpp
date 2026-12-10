@@ -49,7 +49,7 @@ vector<string> get_file_target(string file_name){
         if(auto* function = get_if<Function*>(&target)){
             target_names_list.push_back((*function)->get_name() + " at file://" + (*function)->get_file()->get_name());
         } else if(auto* file = get_if<File*>(&target)){
-            target_names_list.push_back((*file)->get_name());
+            target_names_list.push_back("file://" + (*file)->get_name());
         }
     }
 

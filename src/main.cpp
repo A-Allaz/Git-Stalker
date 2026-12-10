@@ -10,6 +10,7 @@
 #include <storage/get_handler.h>
 #include <storage/storage_handler.h>
 #include <utils/logger.h>
+#include <utils/checker.h>
 #include <filesystem>
 
 using namespace std;
@@ -33,19 +34,41 @@ int main(int argc, const char * argv[]){
 
     // Log file initialization
     const ofstream logfile = init_logfile();
-    streambuf* std_cerr = cerr.rdbuf(logfile.rdbuf());    // May be used at termination to dump the logs in the terminal
+    streambuf* std_cerr = cerr.rdbuf(logfile.rdbuf());
+    
+    // Implement auto-dump on exit for warnings and errors.
+    struct LogCleanup {
+       streambuf* original_buffer;
+
+       ~LogCleanup() noexcept {
+           try {
+               cerr.flush();
+           } catch (...) {
+               // Still restore cerr if flushing fails.
+           }
+
+           cerr.rdbuf(this->original_buffer);
+
+           try {
+               fs::path logs = get_latest_log_file();
+               dump_logs(logs);
+           } catch (...) {
+               // Do not let log-dumping failures escape during cleanup.
+           }
+       }
+   };
+
+   LogCleanup log_cleanup{std_cerr};
 
 //-------------------------------------------------------------------------------------------------
 // No-Head mode & Options of Git-Stalker
 //-------------------------------------------------------------------------------------------------
 
     // Handle --verbose option
-
     for(int i = 1; i < argc; i++){
         if(string_view(argv[i]) == "--verbose"){
-            if(i > argc - 1){
+            if(i > argc - 2){
                 log("[ERROR] Value must be provided for verbose");
-                cerr.rdbuf(std_cerr);
                 return 1;
             }
 
@@ -55,7 +78,6 @@ int main(int argc, const char * argv[]){
                 verbose = value;
             } else {
                 log("[ERROR] Invalid value for '--verbose'. Must be between 0 and 2");
-                cerr.rdbuf(std_cerr);
                 return 1;
             }
 
@@ -74,25 +96,24 @@ int main(int argc, const char * argv[]){
             cout << "\t--help, -h  \t" << "Displays this helper." << endl;
             cout << "\t--verbose X \t" << "Set the verbosity for the logs. X must be between 0 and 2." << endl;
             cout << "\t--clean-logs\t" << "Clean the logs created by Git-Stalker" << endl;
+            cout << "\t--drop      \t" << "[<repo>] Delete the current mappings of 'repo'." << endl;
+            cout << "\t--drop-all  \t" << "Drop all the mappings saved on the machine." << endl;
 
-            cerr.rdbuf(std_cerr);
             return 0;
         }
         else if(string_view(argv[i]) == "--clean-logs"){
             clean_logs();
 
-            cerr.rdbuf(std_cerr);
+            
             return 0;
         }
         else if(string_view(argv[i]) == "--get-target"){
             if(i > argc - 2){
                 log("[ERROR] Must specify a target type (r=repository, F=file, f=function)");
-                cerr.rdbuf(std_cerr);
                 return 1;
             }
-            else if(i > argc - 1){
-                log("[ERROR] Must specify a target name");
-                cerr.rdbuf(std_cerr);
+            else if(i > argc - 3){
+                log("[ERROR] Must specify a target path");
                 return 1;
             }
 
@@ -122,9 +143,9 @@ int main(int argc, const char * argv[]){
                 }
             }
             else if(string_view(argv[i + 1]) == "f"){ // Function
-                if(i > argc - 3){
+                if(i > argc - 4){
                     log("[ERROR] Must specify a target function name");
-                    cerr.rdbuf(std_cerr);
+                    
                     return 1;
                 }
 
@@ -144,11 +165,45 @@ int main(int argc, const char * argv[]){
                 }
             } else {
                 log("[ERROR] Invalid target type. Must be 'r', 'F' or 'f'");
-                cerr.rdbuf(std_cerr);
                 return 1;
             }
 
-            cerr.rdbuf(std_cerr);
+            
+            return 0;
+        }
+        else if(string_view(argv[i]) == "--drop"){
+            if(i > argc -2){
+                log("[ERROR] Must specify a repository");
+                return 1;
+            } else {
+                if(get_confirmation()){
+                    const fs::path origin_path = fs::absolute(argv[i + 1]).lexically_normal();
+                    vector<Repository*> available_repositories = retrieve_data();
+
+                    Repository* origin = find_repository_by_location(available_repositories, origin_path);
+
+                    if(!origin){
+                        log("[WARNING] Repository " + origin_path.string() + " was not found in memory system");
+                        
+                        return 1;
+                    }
+
+                    clean_mapping(origin);
+                } else {
+                    log("Drop canceled");
+                }
+
+                return 0;
+            }
+        }
+        else if(string_view(argv[i]) == "--drop-all"){
+            if(get_confirmation()){
+                clean_all_mappings();
+            } else {
+                log("Drop canceled");
+            }
+            
+            
             return 0;
         } else {
             log(string{"[WARNING] Unknown option: "} + argv[i] + string{" will be ignored"});
@@ -207,12 +262,6 @@ int main(int argc, const char * argv[]){
     for(auto repository: available_repositories){
         delete repository;
     }
-
-    // Return std_cerr to cerr
-    cerr.rdbuf(std_cerr);
-
-    fs::path logs = get_latest_log_file();
-    dump_logs(logs);
 
     return 0;
 };
