@@ -1,8 +1,7 @@
-#ifndef __CHECKER_CPP__
-#define __CHECKER_CPP__
-
 #include <iostream>
-#include <utils/checker.h>
+#include <string>
+
+#include <cli_utils/checker.hpp>
 
 using namespace std;
 
@@ -22,5 +21,3 @@ int get_confirmation(){ // 0 means 'No' and 1 means 'Yes'
         return get_confirmation();
     }
 }
-
-#endif

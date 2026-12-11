@@ -1,10 +1,11 @@
-#ifndef __FUNCTION_H__
-#define __FUNCTION_H__
+#pragma once
 
+#include <cstddef>
 #include <string>
 #include <vector>
-#include <mapping/mapped_type.h>
-#include <utils/status.h>
+
+#include <mapping/mapped_type.hpp>
+#include <utils/status.hpp>
 
 class File;
 
@@ -35,5 +36,3 @@ class Function {
         void set_status(Status new_status){ this->status = new_status; };
         void set_lines(size_t new_start, size_t new_end){ this->starting_line = new_start; this->ending_line = new_end; }
 };
-
-#endif

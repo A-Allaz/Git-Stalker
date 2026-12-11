@@ -1,11 +1,13 @@
-#ifndef __MAPPING_SELECTOR_CPP__
-#define __MAPPING_SELECTOR_CPP__
-
-#include <interface/selectors/mapping_selector.h>
-
 #include <algorithm>
+#include <string>
+#include <vector>
 #include <filesystem>
+
 #include <ftxui/screen/string.hpp>
+
+#include <tui_selectors/mapping_selector.hpp>
+#include <utils/finder.hpp>
+#include <mapper/mapper.hpp>
 
 using namespace std;
 namespace fs = filesystem;
@@ -349,5 +351,3 @@ int map_file_and_functions(Repository* origin, Repository* target, ftxui::App &s
     screen.Loop(enter_handler);
     return return_value;
 }
-
-#endif

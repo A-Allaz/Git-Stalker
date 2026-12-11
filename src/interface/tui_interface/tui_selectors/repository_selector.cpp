@@ -1,7 +1,8 @@
-#ifndef __REPO_SELECTOR_CPP__
-#define __REPO_SELECTOR_CPP__
+#include <stdexcept>
+#include <string>
+#include <vector>
 
-#include <selectors/repository_selector.h>
+#include <tui_selectors/repository_selector.hpp>
 
 using namespace std;
 
@@ -62,5 +63,3 @@ vector<Repository*> select_repositories(vector<vector<Repository*>> repositories
 
     return selected_repositories;
 }
-
-#endif

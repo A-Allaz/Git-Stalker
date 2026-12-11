@@ -1,5 +1,4 @@
-#ifndef __STATUS_H__
-#define __STATUS_H__
+#pragma once
 
 enum Status {
     NEW,
@@ -7,5 +6,3 @@ enum Status {
     CHANGED,
     DELETED
 };
-
-#endif

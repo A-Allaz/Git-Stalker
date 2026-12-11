@@ -1,9 +1,15 @@
-#ifndef __FUNCTION_PARSER_CPP__
-#define __FUNCTION_PARSER_CPP__
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
 
-#include <parser/typescript_parser/function_parser.h>
-#include <utils/logger.h>
-#include <utils/finder.h>
+#include <parser/typescript_parser/function_parser.hpp>
+#include <utils/logger.hpp>
+#include <utils/finder.hpp>
 
 using namespace std;
 namespace fs = std::filesystem;
@@ -192,5 +198,3 @@ void visit_file(File& file, const fs::path& path){
     ts_tree_delete(tree);
     ts_parser_delete(parser);
 }
-
-#endif

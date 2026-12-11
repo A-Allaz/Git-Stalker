@@ -1,10 +1,12 @@
-#ifndef __REPOSITORY_H__
-#define __REPOSITORY_H__
+#pragma once
 
+#include <iosfwd>
 #include <string>
 #include <vector>
+
 #include <git2.h>
-#include <utils/status.h>
+
+#include <utils/status.hpp>
 
 using namespace std;
 
@@ -40,5 +42,3 @@ class Repository {
 };
 
 ostream& operator<<(ostream& os, Repository* repository);
-
-#endif

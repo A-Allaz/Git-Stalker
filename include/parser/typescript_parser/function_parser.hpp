@@ -1,13 +1,15 @@
-#ifndef __FUNCTION_PARSER_H__
-#define __FUNCTION_PARSER_H__
+#pragma once
 
+#include <string>
 #include <fstream>
 #include <sstream>
 #include <cstring>
 #include <filesystem>
-#include <file/file.h>
-#include <function/function.h>
+
 #include <tree_sitter/api.h>
+
+#include <file/file.hpp>
+#include <function/function.hpp>
 
 using namespace std;
 namespace fs = std::filesystem;
@@ -21,5 +23,3 @@ string extract_node(TSNode node, string& text_block);
 void parse_functions(TSNode node, const string& text_block, File& file);
 
 void visit_file(File& file, const fs::path& path);
-
-#endif
