@@ -1,12 +1,12 @@
 #include <parser/typescript_parser/repository_parser.h>
 #include <parser/typescript_parser/file_parser.h>
 #include <parser/typescript_parser/function_parser.h>
-#include <interface/selectors/repository_selector.h>
-#include <interface/selectors/mapping_selector.h>
+#include <tui_interface/selectors/repository_selector.h>
+#include <tui_interface/selectors/mapping_selector.h>
 #include <storage/get_handler.h>
 #include <storage/storage_handler.h>
 #include <utils/logger.h>
-#include <utils/checker.h>
+#include <cli_interface/utils/checker.h>
 #include <filesystem>
 
 using namespace std;

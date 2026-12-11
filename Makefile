@@ -26,7 +26,8 @@ VPATH := \
 	src/datatypes/file \
 	src/datatypes/function \
 	src/datatypes/repository \
-	src/interface/selectors \
+	src/interface/tui_interface/selectors \
+	src/interface/cli_interface/utils \
 	src/mapper \
 	src/parser \
 	src/parser/typescript_parser \

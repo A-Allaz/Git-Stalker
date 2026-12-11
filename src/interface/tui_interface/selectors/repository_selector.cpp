@@ -1,4 +1,4 @@
-#include <selectors/repository_selector.h>
+#include <interface/tui_interface/selectors/repository_selector.h>
 
 using namespace std;
 

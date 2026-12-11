@@ -1,4 +1,4 @@
-#include <interface/selectors/mapping_selector.h>
+#include <interface/tui_interface/selectors/mapping_selector.h>
 
 #include <algorithm>
 #include <filesystem>
