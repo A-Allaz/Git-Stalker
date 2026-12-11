@@ -26,7 +26,6 @@ VPATH := \
 	src/datatypes/file \
 	src/datatypes/function \
 	src/datatypes/repository \
-	src/interface \
 	src/interface/selectors \
 	src/mapper \
 	src/parser \
@@ -39,8 +38,6 @@ OBJECT_NAMES := \
 	file.o \
 	function.o \
 	repository.o \
-	interface.o \
-	debug.o \
 	mapper.o \
 	repository_parser.o \
 	file_parser.o \

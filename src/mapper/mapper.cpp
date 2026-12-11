@@ -1,6 +1,3 @@
-#ifndef __MAPPER_CPP__
-#define __MAPPER_CPP__
-
 #include <mapper/mapper.h>
 #include <iostream>
 
@@ -25,5 +22,3 @@ void map_function_to_file(Function* origin, File* target){
 void map_function_to_function(Function* origin, Function* target){
     origin->add_mapped_to(target);
 };
-
-#endif

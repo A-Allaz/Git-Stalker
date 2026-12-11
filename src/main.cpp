@@ -1,10 +1,6 @@
-#ifndef __MAIN_CPP__
-#define __MAIN_CPP__
-
 #include <parser/typescript_parser/repository_parser.h>
 #include <parser/typescript_parser/file_parser.h>
 #include <parser/typescript_parser/function_parser.h>
-#include <interface/debug.h>
 #include <interface/selectors/repository_selector.h>
 #include <interface/selectors/mapping_selector.h>
 #include <storage/get_handler.h>
@@ -265,5 +261,3 @@ int main(int argc, const char * argv[]){
 
     return 0;
 };
-
-#endif

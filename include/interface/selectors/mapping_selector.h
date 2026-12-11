@@ -1,5 +1,4 @@
-#ifndef __MAPPING_SELECTOR_H__
-#define __MAPPING_SELECTOR_H__
+#pragma once
 
 #include <iostream>
 #include <file/file.h>
@@ -21,5 +20,3 @@ vector<string> function_selector(vector<Function*> functions);
 vector<ftxui::Component> file_selector(vector<File*> files, int &selected_function);
 
 int map_file_and_functions(Repository* origin, Repository* target, ftxui::App &screen);
-
-#endif

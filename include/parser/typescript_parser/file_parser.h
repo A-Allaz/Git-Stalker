@@ -1,5 +1,4 @@
-#ifndef __FILE_PARSER_H__
-#define __FILE_PARSER_H__
+#pragma once
 
 #include <vector>
 #include<iostream>
@@ -11,5 +10,3 @@
 using namespace std;
 
 vector<File*> parse_files(Repository* repository);
-
-#endif

@@ -1,6 +1,3 @@
-#ifndef __FUNCTION_PARSER_CPP__
-#define __FUNCTION_PARSER_CPP__
-
 #include <parser/typescript_parser/function_parser.h>
 #include <utils/logger.h>
 #include <utils/finder.h>
@@ -192,5 +189,3 @@ void visit_file(File& file, const fs::path& path){
     ts_tree_delete(tree);
     ts_parser_delete(parser);
 }
-
-#endif

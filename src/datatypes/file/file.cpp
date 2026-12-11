@@ -1,6 +1,3 @@
-#ifndef __FILE_CPP__
-#define __FILE_CPP__
-
 #include <file/file.h>
 #include <function/function.h>
 
@@ -24,5 +21,3 @@ ostream& operator<<(ostream& os, File* file) {
 
     return os;
 };
-
-#endif

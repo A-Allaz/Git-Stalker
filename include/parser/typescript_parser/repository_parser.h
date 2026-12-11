@@ -1,5 +1,4 @@
-#ifndef __REPOSITORY_PARSER_H__
-#define __REPOSITORY_PARSER_H__
+#pragma once
 
 #include <vector>
 #include <repository/repository.h>
@@ -7,5 +6,3 @@
 using namespace std;
 
 vector<Repository*> parse_repositories();
-
-#endif

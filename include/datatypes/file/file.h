@@ -1,5 +1,4 @@
-#ifndef __FILE_H__
-#define __FILE_H__
+#pragma once
 
 #include <string>
 #include <vector>
@@ -38,5 +37,3 @@ class File {
 };
 
 ostream& operator<<(ostream& os, File* file);
-
-#endif

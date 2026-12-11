@@ -1,5 +1,4 @@
-#ifndef __LOGGER_H__
-#define __LOGGER_H__
+#pragma once
 
 #include <string>
 #include <iostream>
@@ -23,5 +22,3 @@ void clean_logs();
 void print_logs(fs::path latest_logs);
 
 void dump_logs(fs::path log_file);
-
-#endif

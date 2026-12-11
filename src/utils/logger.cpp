@@ -1,6 +1,3 @@
-#ifndef __LOGGER_CPP__
-#define __LOGGER_CPP__
-
 #include <utils/logger.h>
 #include <chrono>
 #include <ctime>
@@ -109,5 +106,3 @@ void dump_logs(fs::path log_file){
             std::cout << "\033[95m" << line << "\033[0m" << endl;
     }
 }
-
-#endif

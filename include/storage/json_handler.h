@@ -1,5 +1,4 @@
-#ifndef __JSON_HANDLER_H__
-#define __JSON_HANDLER_H__
+#pragma once
 
 #include <nlohmann/json.hpp>
 #include <file/file.h>
@@ -22,5 +21,3 @@ Function* json_to_function(json json, File* file);
 File* json_to_file(json json, Repository* repository);
 
 Repository* json_to_repository(json json);
-
-#endif

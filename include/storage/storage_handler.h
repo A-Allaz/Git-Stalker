@@ -1,5 +1,4 @@
-#ifndef __STORAGE_HANDLER_H__
-#define __STORAGE_HANDLER_H__
+#pragma once
 
 #include <storage/json_handler.h>
 
@@ -12,5 +11,3 @@ void load_repositories(vector<Repository*>& available_repositories, vector<Repos
 void clean_mapping(Repository* repository);
 
 void clean_all_mappings();
-
-#endif

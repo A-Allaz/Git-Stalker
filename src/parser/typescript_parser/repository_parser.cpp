@@ -1,6 +1,3 @@
-#ifndef __REPOSITORY_PARSER_CPP__
-#define __REPOSITORY_PARSER_CPP__
-
 #include <parser/typescript_parser/repository_parser.h>
 #include <utils/logger.h>
 #include<iostream>
@@ -49,5 +46,3 @@ bool is_in_vector(vector<Repository*> vector, Repository* repository){
     }
     return false;
 };
-
-#endif

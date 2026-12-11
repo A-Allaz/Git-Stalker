@@ -1,5 +1,4 @@
-#ifndef __FUNCTION_H__
-#define __FUNCTION_H__
+#pragma once
 
 #include <string>
 #include <vector>
@@ -35,5 +34,3 @@ class Function {
         void set_status(Status new_status){ this->status = new_status; };
         void set_lines(size_t new_start, size_t new_end){ this->starting_line = new_start; this->ending_line = new_end; }
 };
-
-#endif

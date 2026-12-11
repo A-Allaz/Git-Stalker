@@ -1,6 +1,3 @@
-#ifndef __GET_HANDLER_CPP__
-#define __GET_HANDLER_CPP__
-
 #include <storage/storage_handler.h>
 #include <storage/get_handler.h>
 #include <utils/finder.h>
@@ -109,5 +106,3 @@ vector<string> get_function_target(string file_path, string function_name){
 
     return target_names_list;
 }
-
-#endif

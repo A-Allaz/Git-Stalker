@@ -1,5 +1,4 @@
-#ifndef __MAPPER_H__
-#define __MAPPER_H__
+#pragma once
 
 #include <repository/repository.h>
 #include <file/file.h>
@@ -16,5 +15,3 @@ void map_file_to_function(File* origin, Function* target);
 void map_function_to_file(Function* origin, File* target);
 
 void map_function_to_function(Function* origin, Function* target);
-
-#endif

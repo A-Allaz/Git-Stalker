@@ -1,6 +1,3 @@
-#ifndef __MAPPING_SELECTOR_CPP__
-#define __MAPPING_SELECTOR_CPP__
-
 #include <interface/selectors/mapping_selector.h>
 
 #include <algorithm>
@@ -349,5 +346,3 @@ int map_file_and_functions(Repository* origin, Repository* target, ftxui::App &s
     screen.Loop(enter_handler);
     return return_value;
 }
-
-#endif

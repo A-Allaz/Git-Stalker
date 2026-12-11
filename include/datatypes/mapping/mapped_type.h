@@ -1,5 +1,4 @@
-#ifndef __MAPPED_TYPE_H__
-#define __MAPPED_TYPE_H__
+#pragma once
 
 #include <variant>
 
@@ -9,5 +8,3 @@ class File;
 class Function;
 
 using MappedType = variant<Function*, File*>;
-
-#endif

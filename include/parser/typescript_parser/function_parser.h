@@ -1,5 +1,4 @@
-#ifndef __FUNCTION_PARSER_H__
-#define __FUNCTION_PARSER_H__
+#pragma once
 
 #include <fstream>
 #include <sstream>
@@ -21,5 +20,3 @@ string extract_node(TSNode node, string& text_block);
 void parse_functions(TSNode node, const string& text_block, File& file);
 
 void visit_file(File& file, const fs::path& path);
-
-#endif

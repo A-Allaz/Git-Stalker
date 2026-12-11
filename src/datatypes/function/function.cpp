@@ -1,6 +1,3 @@
-#ifndef __FUNCTION_CPP__
-#define __FUNCTION_CPP__
-
 #include <file/file.h>
 #include <function/function.h>
 #include <repository/repository.h>
@@ -17,5 +14,3 @@ Function::Function(File* file, string name, size_t starting_line, size_t ending_
 Function::~Function(){
     // Theorically nothing to free, "File* file" is freed by the repo.
 };
-
-#endif

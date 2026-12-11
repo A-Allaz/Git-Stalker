@@ -1,6 +1,3 @@
-#ifndef __STORAGE_HANDLER_CPP__
-#define __STORAGE_HANDLER_CPP__
-
 #include <storage/storage_handler.h>
 #include <storage/json_handler.h>
 #include <utils/finder.h>
@@ -190,5 +187,3 @@ void clean_all_mappings(){
 
     return;
 }
-
-#endif

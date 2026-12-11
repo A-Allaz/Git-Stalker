@@ -1,6 +1,3 @@
-#ifndef __JSON_HANDLER_CPP_
-#define __JSON_HANDLER_CPP_
-
 #include <storage/json_handler.h>
 #include <utils/logger.h>
 #include <iostream>
@@ -156,5 +153,3 @@ Repository* json_to_repository(json json){
     git_libgit2_shutdown();
     return repository;
 }
-
-#endif

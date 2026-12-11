@@ -1,5 +1,4 @@
-#ifndef __REPOSITORY_H__
-#define __REPOSITORY_H__
+#pragma once
 
 #include <string>
 #include <vector>
@@ -40,5 +39,3 @@ class Repository {
 };
 
 ostream& operator<<(ostream& os, Repository* repository);
-
-#endif

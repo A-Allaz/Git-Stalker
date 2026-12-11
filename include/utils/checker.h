@@ -1,6 +1,3 @@
-#ifndef __CHECKER_H__
-#define __CHECKER_H__
+#pragma once
 
 int get_confirmation();
-
-#endif

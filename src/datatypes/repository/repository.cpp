@@ -1,6 +1,3 @@
-#ifndef __REPOSITORY_CPP__
-#define __REPOSITORY_CPP__
-
 #include <file/file.h>
 #include <function/function.h>
 #include <repository/repository.h>
@@ -56,5 +53,3 @@ void Repository::update_last_commit(){
     git_repository_free(repository);
     git_libgit2_shutdown();
 }
-
-#endif

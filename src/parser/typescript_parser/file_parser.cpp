@@ -1,6 +1,3 @@
-#ifndef __FILE_PARSER_CPP__
-#define __FILE_PARSER_CPP__
-
 #include <parser/typescript_parser/file_parser.h>
 #include <utils/finder.h>
 #include <repository/repository.h>
@@ -54,5 +51,3 @@ vector<File*> parse_files(Repository* repository){
 
     return files;
 }
-
-#endif

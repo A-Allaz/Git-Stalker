@@ -1,5 +1,4 @@
-#ifndef __REPO_SELECTOR_H__
-#define __REPO_SELECTOR_H__
+#pragma once
 
 #include <iostream>
 #include <repository/repository.h>
@@ -15,5 +14,3 @@ using namespace std;
 ftxui::Component repository_selector(vector<string> &repositories_names, ftxui::App &screen, int &selector);
 
 vector<Repository*> select_repositories(vector<vector<Repository*>> repositories_list, ftxui::App &screen, vector<int> &selectors);
-
-#endif
