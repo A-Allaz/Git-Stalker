@@ -1,5 +1,6 @@
-#include <mapper/mapper.h>
 #include <iostream>
+
+#include <mapper/mapper.hpp>
 
 using namespace std;
 

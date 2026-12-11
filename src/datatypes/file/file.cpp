@@ -1,5 +1,8 @@
-#include <file/file.h>
-#include <function/function.h>
+#include <ostream>
+#include <string>
+
+#include <file/file.hpp>
+#include <function/function.hpp>
 
 using namespace std;
 

@@ -1,4 +1,7 @@
-#include <utils/finder.h>
+#include <string>
+#include <vector>
+
+#include <utils/finder.hpp>
 
 using namespace std;
 

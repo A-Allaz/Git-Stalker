@@ -1,9 +1,12 @@
-#include <file/file.h>
-#include <function/function.h>
-#include <repository/repository.h>
-
 #include <iostream>
-#include <utils/logger.h>
+#include <string>
+
+#include <git2.h>
+
+#include <file/file.hpp>
+#include <function/function.hpp>
+#include <repository/repository.hpp>
+#include <utils/logger.hpp>
 
 using namespace std;
 

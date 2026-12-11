@@ -1,8 +1,11 @@
 #pragma once
 
-#include <file/file.h>
-#include <function/function.h>
-#include <repository/repository.h>
+#include <string>
+#include <vector>
+
+#include <file/file.hpp>
+#include <function/function.hpp>
+#include <repository/repository.hpp>
 
 using namespace std;
 

@@ -1,7 +1,11 @@
-#include <parser/typescript_parser/repository_parser.h>
-#include <utils/logger.h>
-#include<iostream>
+#include <iostream>
+#include <cstdlib>
 #include <filesystem>
+#include <string>
+#include <vector>
+
+#include <parser/typescript_parser/repository_parser.hpp>
+#include <utils/logger.hpp>
 
 using namespace std;
 namespace fs = filesystem;

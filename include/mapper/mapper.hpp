@@ -1,8 +1,8 @@
 #pragma once
 
-#include <repository/repository.h>
-#include <file/file.h>
-#include <function/function.h>
+#include <repository/repository.hpp>
+#include <file/file.hpp>
+#include <function/function.hpp>
 
 using namespace std;
 

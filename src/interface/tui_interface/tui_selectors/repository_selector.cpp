@@ -1,4 +1,8 @@
-#include <interface/tui_interface/selectors/repository_selector.h>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include <tui_selectors/repository_selector.hpp>
 
 using namespace std;
 

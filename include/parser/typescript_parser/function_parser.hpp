@@ -1,12 +1,15 @@
 #pragma once
 
+#include <string>
 #include <fstream>
 #include <sstream>
 #include <cstring>
 #include <filesystem>
-#include <file/file.h>
-#include <function/function.h>
+
 #include <tree_sitter/api.h>
+
+#include <file/file.hpp>
+#include <function/function.hpp>
 
 using namespace std;
 namespace fs = std::filesystem;

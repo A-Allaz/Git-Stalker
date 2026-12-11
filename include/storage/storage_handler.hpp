@@ -1,6 +1,8 @@
 #pragma once
 
-#include <storage/json_handler.h>
+#include <vector>
+
+#include <repository/repository.hpp>
 
 vector<Repository*> retrieve_data();
 

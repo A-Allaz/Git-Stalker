@@ -1,13 +1,26 @@
-#include <parser/typescript_parser/repository_parser.h>
-#include <parser/typescript_parser/file_parser.h>
-#include <parser/typescript_parser/function_parser.h>
-#include <tui_interface/selectors/repository_selector.h>
-#include <tui_interface/selectors/mapping_selector.h>
-#include <storage/get_handler.h>
-#include <storage/storage_handler.h>
-#include <utils/logger.h>
-#include <cli_interface/utils/checker.h>
+#include <cstdlib>
 #include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <streambuf>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include <ftxui/component/app.hpp>
+
+#include <typescript_parser/repository_parser.hpp>
+#include <typescript_parser/file_parser.hpp>
+#include <typescript_parser/function_parser.hpp>
+#include <tui_selectors/repository_selector.hpp>
+#include <tui_selectors/mapping_selector.hpp>
+#include <storage/get_handler.hpp>
+#include <storage/storage_handler.hpp>
+#include <utils/logger.hpp>
+#include <cli_utils/checker.hpp>
+#include <utils/finder.hpp>
+#include <file/file.hpp>
+#include <repository/repository.hpp>
 
 using namespace std;
 namespace fs = filesystem;

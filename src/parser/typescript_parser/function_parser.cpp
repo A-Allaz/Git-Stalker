@@ -1,6 +1,15 @@
-#include <parser/typescript_parser/function_parser.h>
-#include <utils/logger.h>
-#include <utils/finder.h>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+
+#include <parser/typescript_parser/function_parser.hpp>
+#include <utils/logger.hpp>
+#include <utils/finder.hpp>
 
 using namespace std;
 namespace fs = std::filesystem;

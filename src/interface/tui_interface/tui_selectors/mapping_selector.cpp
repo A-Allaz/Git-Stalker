@@ -1,8 +1,13 @@
-#include <interface/tui_interface/selectors/mapping_selector.h>
-
 #include <algorithm>
+#include <string>
+#include <vector>
 #include <filesystem>
+
 #include <ftxui/screen/string.hpp>
+
+#include <tui_selectors/mapping_selector.hpp>
+#include <utils/finder.hpp>
+#include <mapper/mapper.hpp>
 
 using namespace std;
 namespace fs = filesystem;

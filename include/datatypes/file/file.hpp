@@ -1,9 +1,11 @@
 #pragma once
 
+#include <iosfwd>
 #include <string>
 #include <vector>
-#include <mapping/mapped_type.h>
-#include <utils/status.h>
+
+#include <mapping/mapped_type.hpp>
+#include <utils/status.hpp>
 
 using namespace std;
 

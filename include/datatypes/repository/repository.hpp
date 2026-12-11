@@ -1,9 +1,12 @@
 #pragma once
 
+#include <iosfwd>
 #include <string>
 #include <vector>
+
 #include <git2.h>
-#include <utils/status.h>
+
+#include <utils/status.hpp>
 
 using namespace std;
 
