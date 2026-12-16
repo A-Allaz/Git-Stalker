@@ -4,7 +4,10 @@ CPPFLAGS := -Iinclude \
 	-Iinclude/datatypes \
 	-Iinclude/interface \
 	-Iinclude/interface/tui_interface \
+	-Iinclude/interface/tui_interface/tui_selectors \
 	-Iinclude/interface/cli_interface \
+	-Iinclude/interface/cli_interface/cli_utils \
+	-Iinclude/interface/cli_interface/options \
 	-Iinclude/parser \
 	-Iinclude/mapper \
 	-Iinclude/utils \
@@ -28,8 +31,11 @@ VPATH := \
 	src/datatypes/file \
 	src/datatypes/function \
 	src/datatypes/repository \
+	src/interface/tui_interface/ \
 	src/interface/tui_interface/tui_selectors \
+	src/interface/cli_interface/ \
 	src/interface/cli_interface/cli_utils \
+	src/interface/cli_interface/options \
 	src/mapper \
 	src/parser \
 	src/parser/typescript_parser \
@@ -48,6 +54,10 @@ OBJECT_NAMES := \
 	json_handler.o \
 	storage_handler.o \
 	cleaner.o \
+	getter.o \
+	handler.o \
+	helper.o \
+	logs_manager.o \
 	get_handler.o \
 	repository_selector.o \
 	mapping_selector.o \
