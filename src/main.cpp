@@ -16,6 +16,7 @@
 #include <tui_selectors/mapping_selector.hpp>
 #include <storage/get_handler.hpp>
 #include <storage/storage_handler.hpp>
+#include <storage/cleaner.hpp>
 #include <utils/logger.hpp>
 #include <cli_utils/checker.hpp>
 #include <utils/finder.hpp>
