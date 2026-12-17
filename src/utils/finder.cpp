@@ -1,7 +1,7 @@
-#ifndef __FINDER_CPP__
-#define __FINDER_CPP__
+#include <string>
+#include <vector>
 
-#include <utils/finder.h>
+#include <utils/finder.hpp>
 
 using namespace std;
 
@@ -44,5 +44,3 @@ Function* find_function_by_name(vector<Function*> functions, string name){
 
     return nullptr;
 }
-
-#endif

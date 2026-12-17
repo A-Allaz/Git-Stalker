@@ -1,8 +1,8 @@
-#ifndef __FILE_CPP__
-#define __FILE_CPP__
+#include <ostream>
+#include <string>
 
-#include <file/file.h>
-#include <function/function.h>
+#include <file/file.hpp>
+#include <function/function.hpp>
 
 using namespace std;
 
@@ -24,5 +24,3 @@ ostream& operator<<(ostream& os, File* file) {
 
     return os;
 };
-
-#endif

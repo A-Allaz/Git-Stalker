@@ -22,6 +22,6 @@ Use this skill when managing pointers, memory cleanup, member access, namespaces
 - **Member Access**: Always use `this->` explicitly when accessing class members inside methods (`this->repository_name = name;`).
 - **Namespaces & Formatting**:
   - Place `using namespace std;` at the top of headers and source files.
-  - Use `namespace fs = filesystem;` for `std::filesystem`.
+  - Use `namespace fs = filesystem;` if needed add `namespace fs=filesystem;`.
   - Opening braces (`{`) must be placed on the same line as signatures, conditionals, and loops.
   - Indentation: 4 spaces.

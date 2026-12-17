@@ -1,10 +1,15 @@
-#ifndef __GET_HANDLER_CPP__
-#define __GET_HANDLER_CPP__
+#include <string>
+#include <variant>
+#include <vector>
 
-#include <storage/storage_handler.h>
-#include <storage/get_handler.h>
-#include <utils/finder.h>
-#include <utils/logger.h>
+#include <storage/get_handler.hpp>
+#include <storage/storage_handler.hpp>
+#include <file/file.hpp>
+#include <function/function.hpp>
+#include <repository/repository.hpp>
+#include <mapping/mapped_type.hpp>
+#include <utils/finder.hpp>
+#include <utils/logger.hpp>
 
 string get_repository_target(string repository_location){
     vector<Repository*> repositories = retrieve_data();
@@ -109,5 +114,3 @@ vector<string> get_function_target(string file_path, string function_name){
 
     return target_names_list;
 }
-
-#endif

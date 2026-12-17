@@ -1,9 +1,13 @@
-#ifndef __JSON_HANDLER_CPP_
-#define __JSON_HANDLER_CPP_
-
-#include <storage/json_handler.h>
-#include <utils/logger.h>
 #include <iostream>
+#include <exception>
+#include <string>
+#include <variant>
+#include <vector>
+
+#include <git2.h>
+
+#include <storage/json_handler.hpp>
+#include <utils/logger.hpp>
 
 using namespace std;
 using json = nlohmann::json;
@@ -156,5 +160,3 @@ Repository* json_to_repository(json json){
     git_libgit2_shutdown();
     return repository;
 }
-
-#endif

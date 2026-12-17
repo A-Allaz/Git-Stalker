@@ -1,13 +1,14 @@
-#ifndef __LOGGER_CPP__
-#define __LOGGER_CPP__
-
-#include <utils/logger.h>
+#include <cstdlib>
+#include <iostream>
+#include <string>
 #include <chrono>
 #include <ctime>
 #include <iomanip>
 #include <sstream>
 #include <fstream>
 #include <filesystem>
+
+#include <utils/logger.hpp>
 
 using namespace std;
 namespace fs = filesystem;
@@ -109,5 +110,3 @@ void dump_logs(fs::path log_file){
             std::cout << "\033[95m" << line << "\033[0m" << endl;
     }
 }
-
-#endif

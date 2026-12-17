@@ -3,6 +3,11 @@ CXX      := g++
 CPPFLAGS := -Iinclude \
 	-Iinclude/datatypes \
 	-Iinclude/interface \
+	-Iinclude/interface/tui_interface \
+	-Iinclude/interface/tui_interface/tui_selectors \
+	-Iinclude/interface/cli_interface \
+	-Iinclude/interface/cli_interface/cli_utils \
+	-Iinclude/interface/cli_interface/options \
 	-Iinclude/parser \
 	-Iinclude/mapper \
 	-Iinclude/utils \
@@ -26,8 +31,11 @@ VPATH := \
 	src/datatypes/file \
 	src/datatypes/function \
 	src/datatypes/repository \
-	src/interface \
-	src/interface/selectors \
+	src/interface/tui_interface/ \
+	src/interface/tui_interface/tui_selectors \
+	src/interface/cli_interface/ \
+	src/interface/cli_interface/cli_utils \
+	src/interface/cli_interface/options \
 	src/mapper \
 	src/parser \
 	src/parser/typescript_parser \
@@ -39,14 +47,18 @@ OBJECT_NAMES := \
 	file.o \
 	function.o \
 	repository.o \
-	interface.o \
-	debug.o \
 	mapper.o \
 	repository_parser.o \
 	file_parser.o \
 	function_parser.o \
 	json_handler.o \
 	storage_handler.o \
+	cleaner.o \
+	cleaner_opt.o \
+	getter.o \
+	handler.o \
+	helper.o \
+	logs_manager.o \
 	get_handler.o \
 	repository_selector.o \
 	mapping_selector.o \
