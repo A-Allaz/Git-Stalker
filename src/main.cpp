@@ -60,7 +60,10 @@ int main(int argc, const char * argv[]){
 // No-Head mode & Options of Git-Stalker
 //-------------------------------------------------------------------------------------------------
 
-    redirect_option(argc, argv);
+    int return_value = redirect_option(argc, argv);
+    if(return_value){ // if != 0 -> stop program here
+        return (return_value - 1); // Gives 0 if no error, 1 otherwise
+    }
 
 //-------------------------------------------------------------------------------------------------
 // TUI mode of Git-Stalker

@@ -54,6 +54,7 @@ OBJECT_NAMES := \
 	json_handler.o \
 	storage_handler.o \
 	cleaner.o \
+	cleaner_opt.o \
 	getter.o \
 	handler.o \
 	helper.o \
